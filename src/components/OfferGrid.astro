@@ -6,6 +6,7 @@ import WorkCarouselControls from './WorkCarouselControls.astro';
 interface Props { compact?: boolean; headingLevel?: 2 | 3; showServices?: boolean; mobileCarousel?: boolean; }
 const {compact=false,headingLevel=3,showServices=false,mobileCarousel=false}=Astro.props;
 const orderedOffers=[...offers].sort((a,b)=>Number(Boolean(b.featured))-Number(Boolean(a.featured)));
+const linkText=(offer:(typeof offers)[number])=>offer.featured?'Explore ongoing support':offer.serviceSlug==='branding'?'Explore branding':offer.serviceSlug==='web-design'?'Explore websites':'Explore packaging';
 ---
 <div class:list={['offer-grid',{'offer-grid-compact':compact}]} id={mobileCarousel?'home-services-carousel':undefined} data-work-carousel={mobileCarousel?true:undefined} role={mobileCarousel?'region':undefined} aria-label={mobileCarousel?'Services and ways to work together':undefined} tabindex={mobileCarousel?0:undefined}>
   {orderedOffers.map(offer=><article class:list={['offer-card','reveal',{'offer-card-featured':offer.featured,'offer-card-packaging':offer.serviceSlug==='packaging-design-services'}]}>
@@ -13,7 +14,7 @@ const orderedOffers=[...offers].sort((a,b)=>Number(Boolean(b.featured))-Number(B
     <div class="offer-copy"><span class="offer-image-credit">{offer.imageCredit}</span>
     {headingLevel===2?<h2>{offer.title}</h2>:<h3>{showServices?(services.find(service=>service.slug===offer.serviceSlug)?.name||offer.title):offer.title}</h3>}
     <p>{offer.description}</p>
-    <a class="offer-link" href={`/services/${offer.serviceSlug}/`} aria-label={`Explore ${services.find(service=>service.slug===offer.serviceSlug)?.name||offer.title}`}>{offer.featured?'Explore ongoing support':offer.serviceSlug==='branding'?'Explore branding':offer.serviceSlug==='web-design'?'Explore websites':'Explore packaging'} <ActionIcon name="forward" /></a></div>
+    <a class="offer-link" href={`/services/${offer.serviceSlug}/`} aria-label={`${linkText(offer)}: ${services.find(service=>service.slug===offer.serviceSlug)?.name||offer.title}`}>{linkText(offer)} <ActionIcon name="forward" /></a></div>
   </article>)}
 </div>
 {mobileCarousel&&<WorkCarouselControls target="home-services-carousel" itemLabel="service" />}
@@ -25,7 +26,7 @@ const orderedOffers=[...offers].sort((a,b)=>Number(Boolean(b.featured))-Number(B
   .offer-copy{display:flex;flex-direction:column;flex:1;min-width:0}
   .offer-image{overflow:hidden;border-radius:14px;aspect-ratio:1.48;background:#e7e9e5;margin-bottom:10px}
   .offer-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-  .offer-image-credit{display:block;margin-bottom:18px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;opacity:.78}
+  .offer-image-credit{display:block;margin-bottom:18px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
   .offer-card h2,.offer-card h3{font-size:clamp(1.55rem,2.2vw,2.4rem);line-height:1.16;margin-bottom:14px;overflow-wrap:anywhere}
   .offer-copy>p{font-size:.87rem;line-height:1.6;margin-bottom:16px}
   .offer-link{display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;margin-top:auto;border-radius:100px;padding:13px 15px;background:var(--ink);color:#fff;font-size:.67rem;text-transform:uppercase;letter-spacing:.04em;font-weight:800}

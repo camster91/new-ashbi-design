@@ -12,8 +12,9 @@ export function initHomeMotion() {
       if (context.conditions?.reduced) return;
       const desktop = Boolean(context.conditions?.desktop);
       const distance = desktop ? 92 : 26;
+      // Reveals move content but never fade it: text waiting below the fold stays at full contrast.
       const enter = (targets: gsap.TweenTarget, trigger: Element, extra: gsap.TweenVars = {}) =>
-        gsap.from(targets, {y:distance, opacity:.25, duration:1.05, stagger:.12, ease:'power3.out', ...extra,
+        gsap.from(targets, {y:distance, duration:1.05, stagger:.12, ease:'power3.out', ...extra,
           scrollTrigger:{trigger,start:'top 91%',once:true}});
       const drift = (target: Element, trigger: Element, from: gsap.TweenVars, to: gsap.TweenVars) =>
         gsap.fromTo(target, from, {...to,ease:'none',scrollTrigger:{trigger,start:'top bottom',end:'bottom top',scrub:desktop?1.1:.6}});
