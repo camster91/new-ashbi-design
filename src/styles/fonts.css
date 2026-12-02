@@ -7,3 +7,8 @@
 @import "@fontsource/plus-jakarta-sans/latin-700.css";
 @import "@fontsource/inter/latin-400.css";
 @import "@fontsource/inter/latin-500.css";
+
+/* Arial sized to match Plus Jakarta Sans (widths and ascent measured in Chrome against the case-study pages), so text
+   doesn't reflow and push the page around when the web font swaps in. */
+@font-face{font-family:"Plus Jakarta Sans Fallback";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:300 500;size-adjust:105%;ascent-override:99%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:"Plus Jakarta Sans Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:600 800;size-adjust:101.2%;ascent-override:102.8%;descent-override:21.7%;line-gap-override:0%}
