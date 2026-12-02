@@ -2,6 +2,7 @@
 import ActionIcon from './ActionIcon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {site,projects} from '../data/site';
+import {pageTitle} from '../data/seo';
 interface Props {workshop?:boolean;}
 const {workshop=false}=Astro.props;
 const title=workshop?'Brand strategy workshops for clearer positioning':'Brand identity design for growing brands';
@@ -17,7 +18,7 @@ const steps=workshop?[
 ];
 const project=projects.find(p=>p.slug==='cocofro')!;
 ---
-<BaseLayout title={`${title} | Ashbi Design`} description={summary}>
+<BaseLayout title={pageTitle(title)} description={summary}>
 <main id="main">
 <section class="interior-hero container"><span class="eyebrow">{workshop?'BEFORE DESIGN BEGINS':'FROM DIRECTION TO APPLICATION'}</span><h1>{title}.</h1><p>{summary}</p><a class="button button-lime" href={site.bookingUrl} data-track="booking_calendar_click">Book a call <ActionIcon name="external" /></a></section>
 <section class="section container specialty-scope"><div><span class="eyebrow">IS THIS THE RIGHT START?</span><h2>{workshop?'Agree your brand positioning before design begins.':'Build a visual identity your team can use.'}</h2><p>{workshop?'Useful when your team is unsure who the brand is for, what makes it different or what a refresh should change. Bring those questions before commissioning a new identity.':'Useful when your positioning is clear but your visual presentation is inconsistent, hard to apply or no longer fits the business.'}</p><p>{workshop?'This is a strategy engagement. Identity design, packaging and website implementation can follow under a separate agreed scope.':'If the underlying positioning is still unsettled, start with a strategy conversation before choosing visual directions.'}</p></div><ol>{steps.map(step=><li><h3>{step.title}</h3><p>{step.copy}</p></li>)}</ol></section>

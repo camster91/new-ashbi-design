@@ -10,6 +10,7 @@ import QuoteGrid from './QuoteGrid.astro';
 import ProductionWorkStory from './ProductionWorkStory.astro';
 import {projectExtensions} from '../data/project-extensions';
 import {relatedProjectSlugs} from '../data/content-links';
+import {pageTitle,projectDescriptions} from '../data/seo';
 interface Props {project:Project;}
 const {project}=Astro.props;
 const roles=project.services.map(role=>role.toLowerCase());
@@ -21,6 +22,9 @@ const disciplines=[
 const projectWork=project.slug==='della'?'ongoing brand and creative support':project.slug==='production-work'?'email design and production artwork':disciplines.length>1?`${disciplines.slice(0,-1).join(', ')} and ${disciplines.at(-1)}`:disciplines[0]||'creative design';
 const projectName=project.slug==='della'?'Della Rice':project.name;
 const projectHeadline=`${projectName}: ${projectWork}`;
+const shortLabels:Record<string,string>={'brand identity':'branding','packaging design':'packaging','website design':'web design','ecommerce website design':'ecommerce web design'};
+const shortWork=disciplines.length>1?`${disciplines.slice(0,-1).map(d=>shortLabels[d!]).join(', ')} & ${shortLabels[disciplines.at(-1)!]}`:projectWork;
+const seoTitle=pageTitle(projectHeadline,`${projectName}: ${shortWork}`,`${projectName}: ${shortWork.replace(/ design$/,'')}`);
 const visibleHeadline=project.slug==='della'?`${projectName}: creative partnership`:project.slug==='production-work'?'Email and production artwork':`${projectName}: ${project.category==='Websites'?'website design':project.category==='Packaging'?'brand and packaging design':'brand design'}`;
 const isProductionWork=project.slug==='production-work';
 const related=(relatedProjectSlugs[project.slug]||[]).map(slug=>commerceProjects.find(p=>p.slug===slug)).filter((p):p is Project=>Boolean(p));
@@ -33,7 +37,7 @@ const briefParams=new URLSearchParams({service:enquiryService});
 if(projectReference)briefParams.set('project',projectReference);
 const briefHref=`/contact/?${briefParams}#project-brief`;
 ---
-<BaseLayout title={`${projectHeadline} | Ashbi Design`} description={project.intro} image={socialImage} canonicalPath={`/work/${project.slug}/`} noindex={!commerceProjects.some(p=>p.slug===project.slug)}>
+<BaseLayout title={seoTitle} description={projectDescriptions[project.slug]??project.intro} image={socialImage} canonicalPath={`/work/${project.slug}/`} noindex={!commerceProjects.some(p=>p.slug===project.slug)}>
 <main id="main" data-project-view={project.slug}>
   <section class:list={['interior-hero','container','project-hero',{'project-hero--wide':['bpm','ancient-bliss'].includes(project.slug),'project-hero--production':isProductionWork,'project-hero--della-campaign':project.slug==='della'&&project.image.startsWith('/images/ashbi/della/')}]}><div><span class="eyebrow">SELECTED WORK / {isProductionWork?'CREATIVE PRODUCTION':project.presentationLabel||project.categories.join(' · ')}</span><h1>{visibleHeadline}.</h1><p>{project.intro}</p><div class="tags">{project.services.map(t=><span>{t}</span>)}</div>{isProductionWork&&<a class="case-service-link production-full-image" href={project.image} target="_blank" rel="noopener noreferrer">View the full Kalm sticker sheet <ActionIcon name="external" /></a>}</div><figure class="project-hero-art"><img src={project.image} style={`object-position:${project.imagePosition||project.cardImagePosition||'center'}`} alt={project.imageAlt||`${project.name} work by Ashbi Design`} width={isProductionWork?1200:1400} height={isProductionWork?637:900} fetchpriority="high" />{project.visualSource&&<figcaption class="project-image-source">{project.visualSource.note} <a href={project.visualSource.url}>View {project.visualSource.label} <ActionIcon name="forward" /></a>{project.visualSource.creditSource&&<> · <a href={project.visualSource.creditSource.url}>Read {project.visualSource.creditSource.label} <ActionIcon name="forward" /></a></>}</figcaption>}</figure></section>
   <section class="section container case-story"><div><span class="eyebrow">THE CONTEXT</span><h2>{isProductionWork?'Email and production artwork for HTY Foods and Kalm College Circle.':`${projectName} design project brief.`}</h2></div><div><p>{project.context||project.intro}</p><dl class="project-facts">{project.client&&<div><dt>Client</dt><dd>{project.client}</dd></div>}{project.year&&<div><dt>Year</dt><dd>{project.year}</dd></div>}<div><dt>Ashbi’s role</dt><dd>{project.services.join(' · ')}</dd></div></dl><div class="case-next-actions"><a class="text-link" href={briefHref}>Discuss a similar project <ActionIcon name="forward" /></a><a class="case-service-link" href={`/services/${relatedService.slug}/`}>Explore {relatedService.name.toLowerCase()} <ActionIcon name="forward" /></a></div></div></section>
