@@ -4,7 +4,8 @@ import path from 'node:path';
 
 // Commit the generated assets so production remains a plain static build.
 const catalog = JSON.parse(await readFile('src/data/editorial-assets.json', 'utf8'));
-const sources = new Set(Object.values(catalog).map(choices => choices['default-card']?.src).filter(Boolean));
+// Cards and the default case-study heroes; gallery views chosen as heroes reuse the gallery srcset.
+const sources = new Set(Object.values(catalog).flatMap(choices => [choices['default-card']?.src, choices['default-hero']?.src]).filter(Boolean));
 sources.add('/images/ashbi/gallery/marin-food-05-1800.webp');
 const manifest = {};
 for (const src of [...sources].sort()) {
@@ -20,6 +21,8 @@ for (const src of [...sources].sort()) {
     await sharp(input).rotate().resize({ width: size, withoutEnlargement: true }).webp({ quality: 78, effort: 6 }).toFile(destination);
     manifest[src].push({ src: output, width: size });
   }
+  // Keep the original as the top candidate so large retina screens are not capped at 1080w.
+  if (width > Math.max(...candidates)) manifest[src].push({ src, width });
 }
 await writeFile('src/data/card-image-variants.json', `${JSON.stringify(manifest, null, 2)}\n`);
-console.log(`Generated responsive variants for ${sources.size} card images.`);
+console.log(`Generated responsive variants for ${sources.size} card and hero images.`);
