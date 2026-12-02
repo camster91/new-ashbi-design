@@ -3,26 +3,26 @@ import ActionIcon from './ActionIcon.astro';
 const brands=[
  {name:'Della',src:'della-logo.svg',width:117,height:35},
  {name:'BPM',src:'bpm-logo.svg',width:46,height:45},
- {name:'Marin Food',src:'marin-logo.png',width:158,height:36},
- {name:'CocoFro',src:'cocofro-logo.png',width:99,height:60},
- {name:'Chef Tanya’s Kitchen',src:'chef-tanya-logo.png',width:96,height:96},
- {name:'Ancient Bliss',src:'ancient-bliss-logo.png',width:75,height:90},
- {name:'Mom Water',src:'mom-water-logo.png',width:400,height:285},
- {name:'WaagBag',src:'waagbag-logo.png',width:200,height:105},
- {name:'Clypse Beauty',src:'clypse-logo.png',width:1036,height:329},
- {name:'SplashTown Water Parks',src:'splashtown-logo.png',width:400,height:224},
+ {name:'Marin Food',src:'marin-logo.webp',width:200,height:45},
+ {name:'CocoFro',src:'cocofro-logo.webp',width:145,height:88},
+ {name:'Chef Tanya’s Kitchen',src:'chef-tanya-logo.webp',width:88,height:88},
+ {name:'Ancient Bliss',src:'ancient-bliss-logo.webp',width:73,height:88},
+ {name:'Mom Water',src:'mom-water-logo.webp',width:124,height:88},
+ {name:'WaagBag',src:'waagbag-logo.webp',width:168,height:88},
+ {name:'Clypse Beauty',src:'clypse-logo.webp',width:200,height:64},
+ {name:'SplashTown Water Parks',src:'splashtown-logo.webp',width:157,height:88},
  {name:'Adobe',src:'adobe-logo.svg',width:65,height:35},
  {name:'Adobe Express',src:'adobe-express-logo.svg',width:200,height:40},
  {name:'Adobe Photoshop',src:'photoshop-logo.svg',width:40,height:40},
- {name:'Curator Video',src:'curator-logo.png',width:257,height:67},
- {name:'Extend Pharmacy',src:'extend-logo.png',width:1898,height:687},
- {name:'SciRouter',src:'scirouter-logo.png',width:1200,height:400},
- {name:'Honestly Texas',src:'honestly-texas-logo.jpg',width:600,height:600},
- {name:'Earth Drilling',src:'earth-drilling-logo.png',width:3614,height:1334},
- {name:'Specialty Rice',src:'specialty-rice-logo.png',width:2970,height:799},
- {name:'Hospital News',src:'hospital-news-logo.png',width:1896,height:358},
- {name:'321 Insight',src:'321-insight-logo.png',width:1766,height:374},
- {name:'Better Sour',src:'better-sour-logo.png',width:300,height:93},
+ {name:'Curator Video',src:'curator-logo.webp',width:200,height:52},
+ {name:'Extend Pharmacy',src:'extend-logo.webp',width:200,height:72},
+ {name:'SciRouter',src:'scirouter-logo.webp',width:200,height:67},
+ {name:'Honestly Texas',src:'honestly-texas-logo.webp',width:88,height:88},
+ {name:'Earth Drilling',src:'earth-drilling-logo.webp',width:200,height:74},
+ {name:'Specialty Rice',src:'specialty-rice-logo.webp',width:200,height:54},
+ {name:'Hospital News',src:'hospital-news-logo.webp',width:200,height:38},
+ {name:'321 Insight',src:'321-insight-logo.webp',width:200,height:42},
+ {name:'Better Sour',src:'better-sour-logo.webp',width:200,height:62},
 ];
 ---
 <section class="client-strip brand-marquee motion-enabled" aria-labelledby="brands-heading" data-brand-marquee>
@@ -43,10 +43,10 @@ const brands=[
  .brand-marquee-set{display:flex;align-items:center;gap:24px;list-style:none;padding:10px 24px 10px 0;margin:0;flex:none}
  .brand-marquee-set li{width:112px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
  .brand-marquee-set img{width:auto;height:auto;max-width:100px;max-height:44px;object-fit:contain}
- .brand-marquee-set img[src$="mom-water-logo.png"]{filter:brightness(0)}
- .brand-marquee-set img[src$="hospital-news-logo.png"]{filter:brightness(0)}
- .brand-marquee-set img[src$="scirouter-logo.png"]{filter:invert(1);mix-blend-mode:multiply}
- .brand-marquee-set img[src$="honestly-texas-logo.jpg"]{mix-blend-mode:multiply}
+ .brand-marquee-set img[src$="mom-water-logo.webp"]{filter:brightness(0)}
+ .brand-marquee-set img[src$="hospital-news-logo.webp"]{filter:brightness(0)}
+ .brand-marquee-set img[src$="scirouter-logo.webp"]{filter:invert(1);mix-blend-mode:multiply}
+ .brand-marquee-set img[src$="honestly-texas-logo.webp"]{mix-blend-mode:multiply}
  .brand-marquee:global(.is-paused) .brand-marquee-track,:global(body.motion-paused) .brand-marquee-track,.brand-marquee-window:focus-within .brand-marquee-track{animation-play-state:paused}
  .brand-marquee-window::-webkit-scrollbar{display:none}
  .brand-marquee-window:focus-visible{outline:3px solid #42467d;outline-offset:3px}

@@ -56,7 +56,7 @@ const proofPause=proofMarquee?.querySelector<HTMLButtonElement>('[data-proof-pau
 proofPause?.addEventListener('click',()=>{
  const paused=proofMarquee!.classList.toggle('is-paused');
  proofPause.setAttribute('aria-pressed',String(paused));
- proofPause.setAttribute('aria-label',paused?'Resume testimonial motion':'Pause testimonial motion');
+ proofPause.setAttribute('aria-label',paused?'Resume motion for testimonials':'Pause motion for testimonials');
  const label=proofPause.querySelector<HTMLElement>('[data-proof-pause-label]');
  if(label)label.textContent=paused?'Resume motion':'Pause motion';
 });

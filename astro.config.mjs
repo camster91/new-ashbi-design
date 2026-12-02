@@ -5,6 +5,8 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://www.ashbi.ca',
   output: 'static',
   compressHTML: true,
+  // ~15 KB gzipped per page; inlining removes three render-blocking requests on first visit.
+  build: { inlineStylesheets: 'always' },
   cacheDir: './.astro/cache',
   // Draft builds share read-only dependencies; keep Vite's cache in the workspace.
   vite: { cacheDir: '.astro/vite' },
