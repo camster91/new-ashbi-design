@@ -11,6 +11,28 @@
     {
       "src": "/images/ashbi/responsive/ancient-bliss/home-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/ancient-bliss/home.webp",
+      "width": 1440
+    }
+  ],
+  "/images/ashbi/bpm/web-hero-1440.webp": [
+    {
+      "src": "/images/ashbi/responsive/bpm/web-hero-1440-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/bpm/web-hero-1440-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/bpm/web-hero-1440-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/bpm/web-hero-1440.webp",
+      "width": 1440
     }
   ],
   "/images/ashbi/bpm/web-hero-720.webp": [
@@ -35,6 +57,10 @@
     {
       "src": "/images/ashbi/responsive/chef-tanya/shop-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/chef-tanya/shop.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/clypse-main.webp": [
@@ -49,6 +75,28 @@
     {
       "src": "/images/ashbi/responsive/clypse-main-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/clypse-main.webp",
+      "width": 1440
+    }
+  ],
+  "/images/ashbi/cocofro-main.webp": [
+    {
+      "src": "/images/ashbi/responsive/cocofro-main-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/cocofro-main-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/cocofro-main-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/cocofro-main.webp",
+      "width": 1500
     }
   ],
   "/images/ashbi/commerce/better-sour-web-01.webp": [
@@ -63,6 +111,10 @@
     {
       "src": "/images/ashbi/responsive/commerce/better-sour-web-01-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/commerce/better-sour-web-01.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/commerce/della-current-hero.webp": [
@@ -77,6 +129,10 @@
     {
       "src": "/images/ashbi/responsive/commerce/della-current-hero-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/commerce/della-current-hero.webp",
+      "width": 1600
     }
   ],
   "/images/ashbi/commerce/mom-water-web-01.webp": [
@@ -90,6 +146,24 @@
     },
     {
       "src": "/images/ashbi/responsive/commerce/mom-water-web-01-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/commerce/mom-water-web-01.webp",
+      "width": 1200
+    }
+  ],
+  "/images/ashbi/della/kehe-summer-show-1080.webp": [
+    {
+      "src": "/images/ashbi/responsive/della/kehe-summer-show-1080-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/della/kehe-summer-show-1080-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/della/kehe-summer-show-1080-1080.webp",
       "width": 1080
     }
   ],
@@ -105,6 +179,10 @@
     {
       "src": "/images/ashbi/responsive/gallery/cocofro-01-1200-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/gallery/cocofro-01-1200.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/gallery/marin-food-05-1800.webp": [
@@ -119,6 +197,10 @@
     {
       "src": "/images/ashbi/responsive/gallery/marin-food-05-1800-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/gallery/marin-food-05-1800.webp",
+      "width": 1800
     }
   ],
   "/images/ashbi/gemzy.webp": [
@@ -133,6 +215,10 @@
     {
       "src": "/images/ashbi/responsive/gemzy-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/gemzy.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/hopscotch.webp": [
@@ -147,6 +233,28 @@
     {
       "src": "/images/ashbi/responsive/hopscotch-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/hopscotch.webp",
+      "width": 1200
+    }
+  ],
+  "/images/ashbi/marin-food.webp": [
+    {
+      "src": "/images/ashbi/responsive/marin-food-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/marin-food-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/marin-food-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/marin-food.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/shongoni-skin.webp": [
@@ -175,6 +283,10 @@
     {
       "src": "/images/ashbi/responsive/tres-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/tres.webp",
+      "width": 1200
     }
   ],
   "/images/ashbi/waagbag.webp": [
@@ -189,6 +301,10 @@
     {
       "src": "/images/ashbi/responsive/waagbag-1080.webp",
       "width": 1080
+    },
+    {
+      "src": "/images/ashbi/waagbag.webp",
+      "width": 1200
     }
   ]
 }
