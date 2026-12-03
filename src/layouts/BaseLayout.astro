@@ -1,5 +1,6 @@
 ---
 import '../styles/fonts.css';
+import jakarta700 from '@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2?url';
 import '../styles/ashbi.css';
 import '../styles/work-carousel.css';
 import '../styles/brand-interior.css';
@@ -25,6 +26,7 @@ const websiteSchema = Astro.url.pathname === '/' ? JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={jakarta700} as="font" type="font/woff2" crossorigin />
     <title>{draftPreview?`DRAFT PREVIEW — ${title}`:title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
