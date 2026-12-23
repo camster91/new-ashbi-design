@@ -102,18 +102,6 @@
       "heroAsset": "default-hero"
     }
   },
-  "project:clypse-beauty": {
-    "kind": "project",
-    "label": "Clypse Beauty",
-    "content": {
-      "intro": "Website design for Clypse Beauty.",
-      "context": "A digital expression of Clypse Beauty, bringing product imagery, brand personality, and clear calls to action together.",
-      "approach": "Large product images, bold headlines and clear calls to action organise the desktop and mobile layouts.",
-      "outcome": "The website design brings product browsing and brand information into a consistent layout.",
-      "cardAsset": "default-card",
-      "heroAsset": "default-hero"
-    }
-  },
   "project:waagbag": {
     "kind": "project",
     "label": "WaagBag",
@@ -250,6 +238,30 @@
       "context": "Ancient Bliss brings a range of herbal supplements into one storefront. The original design files include desktop and mobile home layouts, a supplement collection and product detail pages.",
       "approach": "A pale botanical palette and prominent product photography introduce the brand. Consistent collection cards organise each product’s name, price and purchase action, while the shared navigation connects the range with brand and quality information.",
       "outcome": "Shared navigation and consistent product cards organise the supplement range across desktop and mobile layouts. Shown here is the original website design.",
+      "cardAsset": "default-card",
+      "heroAsset": "default-hero"
+    }
+  },
+  "project:honestly-texas": {
+    "kind": "project",
+    "label": "Honestly Texas",
+    "content": {
+      "intro": "A Shopify store that looks like the rice bag on the shelf.",
+      "context": "Honestly Texas sells white, brown and jasmine rice grown in Texas. The bags already had bold red, blue and cream artwork, so we built the store to match them.",
+      "approach": "Each rice keeps its own colour from the bag: cream for white, brown for brown and purple for jasmine. You can spot the one you buy without reading the label. The line patterns on the sides of the bag became the bands between sections on the page.",
+      "outcome": "Shoppers can buy one kind or a multipack, and there is a dinner recipe for each rice on the homepage.",
+      "cardAsset": "default-card",
+      "heroAsset": "default-hero"
+    }
+  },
+  "project:texas-rice-milling": {
+    "kind": "project",
+    "label": "Texas Rice Milling",
+    "content": {
+      "intro": "A website for a Texas rice mill that supplies grocers and private labels.",
+      "context": "Texas Rice Milling dries, mills and packs rice in Brookshire, Texas. Grocery buyers, growers and companies that want rice under their own label all come to the same site.",
+      "approach": "Those three groups want different things. Private label has its own page with its own FAQ, so a buyer can check it before they call. The homepage uses pictures of the fields and the mill to show where the rice comes from.",
+      "outcome": "The mill has a green, gold and clay look of its own, and its Honestly Texas rice brand is one click away in the header.",
       "cardAsset": "default-card",
       "heroAsset": "default-hero"
     }

@@ -526,5 +526,64 @@
       "alt": "Ancient Bliss supplement collection design with a consistent product grid",
       "label": "Ancient Bliss supplement collection design with a consistent product grid"
     }
+  },
+  "honestly-texas": {
+    "default-hero": {
+      "src": "/images/ashbi/honestly-texas/bag-card.webp",
+      "alt": "Honestly Texas enriched long grain rice bag, red with a cream label band",
+      "label": "Current case-study image"
+    },
+    "default-card": {
+      "src": "/images/ashbi/honestly-texas/bag-card.webp",
+      "alt": "Honestly Texas enriched long grain rice bag, red with a cream label band",
+      "label": "Current project card image"
+    },
+    "view-01": {
+      "src": "/images/ashbi/honestly-texas/bag-long-grain.webp",
+      "alt": "Honestly Texas enriched long grain rice bag, red with a cream label band",
+      "label": "Honestly Texas enriched long grain rice bag, red with a cream label band"
+    },
+    "view-02": {
+      "src": "/images/ashbi/honestly-texas/bag-brown.webp",
+      "alt": "Honestly Texas long grain brown rice bag, red with a brown label band",
+      "label": "Honestly Texas long grain brown rice bag, red with a brown label band"
+    },
+    "view-03": {
+      "src": "/images/ashbi/honestly-texas/bag-jasmine.webp",
+      "alt": "Honestly Texas jasmine rice bag, red with a purple label band",
+      "label": "Honestly Texas jasmine rice bag, red with a purple label band"
+    },
+    "view-04": {
+      "src": "/images/ashbi/honestly-texas/home.webp",
+      "alt": "Honestly Texas homepage with a bowl of rice, the brand badge and the headline Our Rice Grown in Texas",
+      "label": "Honestly Texas homepage with a bowl of rice, the brand badge and the headline Our Rice Grown in Texas"
+    }
+  },
+  "texas-rice-milling": {
+    "default-hero": {
+      "src": "/images/ashbi/texas-rice-milling/home.webp",
+      "alt": "Texas Rice Milling homepage with the headline Rooted in nature, Designed for the future",
+      "label": "Current case-study image"
+    },
+    "default-card": {
+      "src": "/images/ashbi/texas-rice-milling/home.webp",
+      "alt": "Texas Rice Milling homepage with the headline Rooted in nature, Designed for the future",
+      "label": "Current project card image"
+    },
+    "view-01": {
+      "src": "/images/ashbi/texas-rice-milling/home.webp",
+      "alt": "Texas Rice Milling homepage with the headline Rooted in nature, Designed for the future",
+      "label": "Texas Rice Milling homepage with the headline Rooted in nature, Designed for the future"
+    },
+    "view-02": {
+      "src": "/images/ashbi/texas-rice-milling/our-story.webp",
+      "alt": "Texas Rice Milling story page with a rice farmer standing beside a combine",
+      "label": "Texas Rice Milling story page with a rice farmer standing beside a combine"
+    },
+    "view-03": {
+      "src": "/images/ashbi/texas-rice-milling/private-label.webp",
+      "alt": "Texas Rice Milling private label page with rice pouch packaging concepts",
+      "label": "Texas Rice Milling private label page with rice pouch packaging concepts"
+    }
   }
 }

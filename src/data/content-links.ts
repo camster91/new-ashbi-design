@@ -17,6 +17,8 @@ export const relatedProjectSlugs:Record<string,readonly [string,string]>={
   cocofro:['marin-food','hopscotch'],
   'chef-tanya':['ancient-bliss','bpm'],
   'ancient-bliss':['chef-tanya','bpm'],
+  'honestly-texas':['texas-rice-milling','bpm'],
+  'texas-rice-milling':['honestly-texas','marin-food'],
   'mom-water':['bpm','chef-tanya'],
   'clypse-beauty':['bpm','ancient-bliss'],
   'shongoni-skin':['marin-food','tres'],
@@ -28,7 +30,7 @@ export const relatedProjectSlugs:Record<string,readonly [string,string]>={
   // Historical URLs remain accessible, while their next steps lead into active work.
   blend:['cocofro','marin-food'],
   'natural-matcha':['marin-food','cocofro'],
-  'tyson-media':['bpm','clypse-beauty'],
+  'tyson-media':['bpm','texas-rice-milling'],
   durabuild:['bpm','chef-tanya'],
   'the-octavia-fund':['cocofro','marin-food'],
   splashtown:['marin-food','waagbag'],
