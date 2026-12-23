@@ -8,6 +8,12 @@ The Worker deliberately sends `/admin`, `/admin/*`, `/api`, `/api/*` and `/healt
 
 **This is a public-site migration, not a complete VPS retirement.** The enquiry gateway, encrypted lead records, Mailgun configuration, staff authentication and editorial drafts still live on the VPS. Do not stop the VPS, remove its persistent volume or change the existing origin DNS record until that migration is separately completed and verified. No email or other subdomain DNS records were changed.
 
+## Update, 23 December 2026: project briefs no longer use the VPS
+
+The VPS is shut down, so `/api/enquiries` returned Cloudflare error 522 and briefs could not be sent. `ashbi-design-edge` now handles that path itself (`edge/enquiries.mjs`) and emails each brief to `hello@ashbi.ca` with Cloudflare Email Sending, from `leads@billing.ashbi.ca`. Briefs are not stored. `/admin` and `/health` still point at the retired origin and do not work.
+
+Roll back to Worker version `6f4421d2-3160-44be-aa35-cfae795609b8` only if the public pages break; that version has no working form.
+
 ## Release details
 
 - Cloudflare account: `1b2e351cbb39ab6b80efe36ca3577fe5`.

@@ -1,12 +1,14 @@
+import {ENQUIRY_PATH,handleEnquiry} from './enquiries.mjs';
 const PAGES_ORIGIN='https://ashbi-design.pages.dev';
 const PUBLIC_HOST='www.ashbi.ca';
-export async function handleRequest(request,transport=fetch){
+export async function handleRequest(request,transport=fetch,env={}){
   const url=new URL(request.url);
   if(!['ashbi.ca',PUBLIC_HOST].includes(url.hostname))return new Response('Not found',{status:404});
   if(url.protocol!=='https:'||url.hostname!==PUBLIC_HOST){
     url.protocol='https:';url.hostname=PUBLIC_HOST;url.port='';
     return Response.redirect(url.href,308);
   }
+  if(url.pathname===ENQUIRY_PATH)return handleEnquiry(request,env);
   const gateway=url.pathname==='/admin'||url.pathname.startsWith('/admin/')||url.pathname==='/api'||url.pathname.startsWith('/api/')||url.pathname==='/health';
   if(!gateway&&!['GET','HEAD'].includes(request.method))return new Response('Method not allowed',{status:405,headers:{Allow:'GET, HEAD'}});
   try{
@@ -42,4 +44,4 @@ export async function handleRequest(request,transport=fetch){
     return new Response('Temporarily unavailable. Please try again.',{status:502,headers:{'Cache-Control':'no-store','Content-Type':'text/plain; charset=utf-8'}});
   }
 }
-export default {fetch:request=>handleRequest(request)};
+export default {fetch:(request,env)=>handleRequest(request,fetch,env)};

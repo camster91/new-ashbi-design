@@ -17,11 +17,6 @@ test('private gateway requests retain the original URL, body and cookies',async(
   assert.equal(response.headers.get('cache-control'),'no-store');
   assert.equal(response.headers.get('set-cookie'),'session=next; Secure');
 });
-test('the enquiry API always reaches the original server',async()=>{
-  const request=new Request('https://www.ashbi.ca/api/enquiries',{method:'POST',body:'{}'});
-  const response=await handleRequest(request,async input=>{assert.equal(input,request);return Response.json({accepted:false},{status:400});});
-  assert.equal(response.status,400);
-});
 test('static pages use Pages without forwarding visitor credentials or query data',async()=>{
   const response=await handleRequest(new Request('https://www.ashbi.ca/work/?private=value',{headers:{cookie:'session=example',authorization:'secret'}}),async input=>{
     assert.ok(input instanceof Request);
@@ -53,7 +48,7 @@ test('a double-slash path cannot change the Pages upstream host',async()=>{
 });
 test('failed gateway requests return an error without retrying a submission',async()=>{
   let calls=0;
-  const response=await handleRequest(new Request('https://www.ashbi.ca/api/enquiries',{method:'POST',body:'{}'}),async()=>{calls++;throw Error('offline');});
+  const response=await handleRequest(new Request('https://www.ashbi.ca/admin/login',{method:'POST',body:'{}'}),async()=>{calls++;throw Error('offline');});
   assert.equal(response.status,502);
   assert.equal(calls,1);
 });
