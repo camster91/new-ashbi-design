@@ -32,7 +32,7 @@ export function validEndpoint(endpoint:string):boolean {
 export type DeliveryResult={ok:true}|{ok:false;reason:'unavailable'|'invalid'|'network'|'rejected'|'timeout'};
 export function createBriefSender(endpoint:string,transport:typeof fetch=fetch,timeoutMs=12000){
   let active=false,previousBody="",submissionId="";
-  return async(brief:Brief & {fax_number?:string}):Promise<DeliveryResult>=>{
+  return async(brief:Brief & {fax_number?:string;origin?:string}):Promise<DeliveryResult>=>{
     if(!validEndpoint(endpoint))return {ok:false,reason:'unavailable'};
     if(Object.keys(validateBrief(brief)).length)return {ok:false,reason:'invalid'};
     if(active)return {ok:false,reason:'rejected'};
