@@ -1,6 +1,7 @@
 import {createHubSender,loadHubConfig,hubBriefErrors,type HubBrief,type HubConfig} from '../lib/hub-inquiry';
 import {createBriefSender,emailDraft,knownCampaign,knownPlan,knownProject,planLabel,readBrief,serviceOptions,validEndpoint,validateBrief} from '../lib/enquiry';
 import {track} from './tracking';
+import {appendBookingLink} from './booking-link';
 import {submitMotion} from './submit-motion';
 const form=document.querySelector<HTMLFormElement>('[data-enquiry-form]');
 if(form){
@@ -72,7 +73,7 @@ if(form){
     busy=true;submit.disabled=true;draft.disabled=true;submitLabel.textContent='Sending…';void submitAnimation.start();form.setAttribute('aria-busy','true');status.textContent='Sending your brief…';
     const honeypot=(form.elements.namedItem('fax_number') as HTMLInputElement|null)?.value||'';
     const result=hubMode?await sendHub({...hubBrief(value),fax_number:honeypot},hubConfig,location.pathname):await send({...value,fax_number:honeypot});
-    if(result.ok){submitAnimation.done();status.textContent=hubMode?'Thanks — your project enquiry has been recorded for our team. This does not book a call.':'Thanks — your brief has been received. We’ll be in touch to discuss the next step.';form.reset();updatePlanContext();started=false;track('brief_success',{service:value.service,campaign,project,plan:value.plan||undefined});}
+    if(result.ok){submitAnimation.done();status.textContent=hubMode?'Thanks — your project enquiry has been recorded for our team. This does not book a call.':'Thanks — your brief has been received. We’ll be in touch to discuss the next step.';if(!hubMode)appendBookingLink(status,form.dataset.bookingUrl,()=>track('booking_calendar_click',{section:'project-brief'}));form.reset();updatePlanContext();started=false;track('brief_success',{service:value.service,campaign,project,plan:value.plan||undefined});}
     else{submitAnimation.reset();if(result.reason==='privacy'){const consent=form.elements.namedItem('consent') as HTMLInputElement|null;if(consent)consent.checked=false;hubConfig=null;void refreshHub();}
     status.textContent=result.reason==='privacy'?'The privacy notice version changed. Your details are still here. Please read the notice again; use email if online submission remains unavailable.':result.reason==='invalid'?'Please shorten your project notes or use the email option. Your details are still here.':result.reason==='timeout'?'We couldn’t confirm receipt in time. Your details are still here. Please email us to check before trying again.':'We couldn’t confirm that your brief was received. Your details are still here. Please try again or use the email option.';track('brief_failure',{service:value.service,campaign,project,plan:value.plan||undefined});}
     busy=false;submit.disabled=hubMode?!hubConfig:!validEndpoint(endpoint);draft.disabled=false;submitLabel.textContent=submit.disabled?'Online submission unavailable':'Send project brief';form.removeAttribute('aria-busy');status.focus();
