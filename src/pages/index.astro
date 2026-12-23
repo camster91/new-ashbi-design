@@ -32,7 +32,7 @@ const heroRows=[
 <BaseLayout title="Ashbi Design | Brand Identity, Packaging & Web Design" description="Ashbi is a Toronto creative studio for growing product brands. Work directly with Bianca and Cameron on brand identity, packaging and ecommerce websites.">
 <main id="main" data-home-motion>
   <section class="hero container" aria-labelledby="hero-title">
-    <div class="hero-character"><BrandAccent /></div><div class="hero-copy"><span class="eyebrow">{homeContent.heroEyebrow}</span><h1 id="hero-title">Make your brand worth a second look.</h1><p>{homeContent.heroIntro}</p><div class="hero-actions"><a class="button button-lime" href={site.bookingUrl} data-track="booking_calendar_click">Book a call <ActionIcon name="external" /></a><a class="button button-outline" href="#selected-work">Explore our work <ActionIcon name="down" /></a></div></div>
+    <div class="hero-character"><BrandAccent /></div><div class="hero-copy"><span class="eyebrow">{homeContent.heroEyebrow}</span><h1 id="hero-title">Make your brand worth a second look.</h1><p>{homeContent.heroIntro}</p><div class="hero-actions"><a class="button button-lime" href={site.bookingUrl} data-track="booking_calendar_click">Book a call <ActionIcon name="external" /></a><a class="button button-outline" href="#selected-work">Explore our work <ActionIcon name="down" /></a></div><a class="hero-proof" href="https://clutch.co/profile/ashbi-design" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> 5.0 on Clutch from 7 client reviews</a></div>
     <div class="hero-reel-stage" role="region" aria-label="Ashbi project gallery">
       {heroRows.map((row,rowIndex)=><div class={`hero-reel hero-reel-${rowIndex===0?'back':'front'}`} data-hero-reel data-direction={rowIndex===0?-1:1} tabindex="0" aria-label={`${rowIndex===0?'Upper':'Lower'} project row. Swipe or use the arrow keys to browse.`}>
         {[0,1,2].map(copy=><div class="hero-reel-set" aria-hidden={copy!==1?'true':undefined}>{row.map((project,i)=><a class="reel-card" draggable="false" href={`/work/${project.slug}/`} tabindex={copy!==1?-1:undefined} aria-label={`View ${project.name} case study`}><img src={project.cardImage||project.image} srcset={cardSrcset(project.cardImage||project.image)} sizes={heroCardSizes} alt="" style={`object-position:${project.cardImagePosition||'center'}`} width="480" height="360" loading={copy===1&&i<5?'eager':'lazy'} fetchpriority={rowIndex===0&&copy===1&&i===0?'high':undefined} /></a>)}</div>)}
@@ -65,6 +65,9 @@ const heroRows=[
 </BaseLayout>
 
 <style>
+  .hero-proof{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font-size:.92rem;font-weight:700;color:#fff}
+  .hero-proof span{color:var(--lime);letter-spacing:.1em}
+  .hero-proof:hover{text-decoration:underline;text-underline-offset:4px}
   .hero-reel-stage img[src*="marin-food-05-"]{object-fit:contain;background:#88000d}
   .hero-reel-stage img[src*="/bpm/web-hero-720"]{object-fit:contain;background:#f7b46f}
   :global(.work-feature img[src*="marin-food-05-"]){object-fit:contain;background:#88000d}

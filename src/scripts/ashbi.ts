@@ -1,5 +1,6 @@
 import {initLoopingScroller} from './looping-scroller';
 import './work-carousel';
+import {rememberOrigin} from '../lib/lead-origin';
 import './tracking';
 import './enquiry';
 import {initHomeMotion} from './home-motion';
@@ -12,6 +13,7 @@ import {initStudioIsland} from './studio-island';
 import {initWeightWave} from './weight-wave';
 import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
+rememberOrigin();
 gsap.registerPlugin(ScrollTrigger);
 const menu=document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 const nav=document.querySelector<HTMLElement>('#main-nav');

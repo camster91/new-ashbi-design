@@ -13,6 +13,27 @@ function reply(status,payload,headers={}){
   return new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...headers}});
 }
 
+// Written by src/lib/lead-origin.ts; one short plain line or nothing.
+function originLine(value){return typeof value==='string'?value.replace(/[^\w .,:\/-]/g,' ').slice(0,300).trim():'';}
+
+// Stops reading as soon as the limit is passed, even with no Content-Length.
+async function readLimited(request){
+  const chunks=[];let size=0;
+  if(request.body){
+    const reader=request.body.getReader();
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      size+=value.byteLength;
+      if(size>MAX_BODY_BYTES){await reader.cancel();return null;}
+      chunks.push(value);
+    }
+  }
+  const body=new Uint8Array(size);let offset=0;
+  for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.byteLength;}
+  return body;
+}
+
 export async function handleEnquiry(request,env={}){
   if(request.method!=='POST')return reply(405,{accepted:false},{Allow:'POST'});
   if(request.headers.get('origin')!==new URL(request.url).origin||!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type')||''))return reply(403,{accepted:false});
@@ -21,8 +42,8 @@ export async function handleEnquiry(request,env={}){
     if(!success)return reply(429,{accepted:false});
   }
   if(Number(request.headers.get('content-length'))>MAX_BODY_BYTES)return reply(413,{accepted:false});
-  const body=await request.arrayBuffer();
-  if(body.byteLength>MAX_BODY_BYTES)return reply(413,{accepted:false});
+  const body=await readLimited(request);
+  if(!body)return reply(413,{accepted:false});
   let input;
   try{input=JSON.parse(new TextDecoder().decode(body));}catch{return reply(400,{accepted:false});}
   if(!input||typeof input!=='object'||Array.isArray(input))return reply(400,{accepted:false});
@@ -32,7 +53,7 @@ export async function handleEnquiry(request,env={}){
   if(Object.keys(validateBrief(brief)).length)return reply(400,{accepted:false});
   if(!env.EMAIL)return reply(503,{accepted:false});
   try{
-    const {to,subject,replyTo,text}=projectBriefMessage(brief);
+    const {to,subject,replyTo,text}=projectBriefMessage({...brief,origin:originLine(input.origin)});
     await env.EMAIL.send({to,from:FROM,replyTo,subject,text});
   }catch(error){
     // Never log the brief itself.
