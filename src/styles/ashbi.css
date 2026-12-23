@@ -162,6 +162,7 @@
 .email-draft{border:0;border-bottom:1px solid currentColor;background:none;padding:0 0 7px;text-align:left;font-size:.73rem}
 .email-draft:disabled{opacity:.55;cursor:default}
 .form-status{font-size:.88rem;margin:24px 0 0;padding:16px;border-left:3px solid var(--ink2);background:var(--soft);line-height:1.6}
+.form-status a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 .form-status:empty{display:none}
 .form-status:focus{outline:2px solid var(--ink2);outline-offset:4px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.touchpoint-card:hover img{transform:scale(1.025)}}
