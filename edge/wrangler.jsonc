@@ -9,6 +9,18 @@
     {"pattern": "ashbi.ca/*", "zone_name": "ashbi.ca"},
     {"pattern": "www.ashbi.ca/*", "zone_name": "ashbi.ca"}
   ],
+  // Project briefs (edge/enquiries.mjs). Locked to one sender and the studio
+  // inbox, so the form can never be used to email anyone else.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["leads@billing.ashbi.ca"],
+      "allowed_destination_addresses": ["hello@ashbi.ca"]
+    }
+  ],
+  "ratelimits": [
+    {"name": "ENQUIRY_LIMIT", "namespace_id": "4101", "simple": {"limit": 5, "period": 60}}
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 0.1,
