@@ -28,6 +28,8 @@ export const projectDescriptions: Record<string, string> = {
   della: 'Ongoing creative support for Della Rice, including trade show campaign artwork that builds on the brand’s established visual direction.',
   gemzy: 'Gemzy brand identity, packaging and website design, pairing nature-inspired colour with a playful imagination across the brand kit and packs.',
   hopscotch: 'Hopscotch brand identity, packaging and website design for a Korean-inspired fermented breakfast pudding, with sell sheets and a brand deck.',
+  'honestly-texas': 'Shopify website design for Honestly Texas, a Texas rice brand: a store that matches the bags, with single and multipack shop pages and recipes.',
+  'texas-rice-milling': 'Website design and WordPress build for Texas Rice Milling in Brookshire, Texas, with story, private label, media, blog and contact pages.',
   'marin-food': 'Marin Food brand identity, packaging and website design for a gourmet dairy range, plus sell sheets, a brand deck and product renders.',
   'mom-water': 'Website design for Mom Water’s fruit-infused vodka water, bringing the product range, brand story and paths to shop into one colourful experience.',
   'shongoni-skin': 'Brand identity, packaging, website design and social assets for Shongani Skin, built as one colourful brand system by Ashbi Design.',

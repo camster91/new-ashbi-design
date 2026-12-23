@@ -221,6 +221,24 @@
       "width": 1200
     }
   ],
+  "/images/ashbi/honestly-texas/bag-card.webp": [
+    {
+      "src": "/images/ashbi/responsive/honestly-texas/bag-card-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/honestly-texas/bag-card-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/honestly-texas/bag-card-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/honestly-texas/bag-card.webp",
+      "width": 1720
+    }
+  ],
   "/images/ashbi/hopscotch.webp": [
     {
       "src": "/images/ashbi/responsive/hopscotch-360.webp",
@@ -269,6 +287,24 @@
     {
       "src": "/images/ashbi/responsive/shongoni-skin-1080.webp",
       "width": 1080
+    }
+  ],
+  "/images/ashbi/texas-rice-milling/home.webp": [
+    {
+      "src": "/images/ashbi/responsive/texas-rice-milling/home-360.webp",
+      "width": 360
+    },
+    {
+      "src": "/images/ashbi/responsive/texas-rice-milling/home-720.webp",
+      "width": 720
+    },
+    {
+      "src": "/images/ashbi/responsive/texas-rice-milling/home-1080.webp",
+      "width": 1080
+    },
+    {
+      "src": "/images/ashbi/texas-rice-milling/home.webp",
+      "width": 1328
     }
   ],
   "/images/ashbi/tres.webp": [

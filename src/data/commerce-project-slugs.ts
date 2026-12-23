@@ -1,1 +1,1 @@
-export const commerceProjectSlugs=['della','bpm','marin-food','cocofro','mom-water','shongoni-skin','chef-tanya','ancient-bliss','clypse-beauty','hopscotch','waagbag','tres','gemzy','better-sour'] as const;
+export const commerceProjectSlugs=['della','bpm','marin-food','cocofro','honestly-texas','texas-rice-milling','mom-water','shongoni-skin','chef-tanya','ancient-bliss','hopscotch','waagbag','tres','gemzy','better-sour'] as const;
